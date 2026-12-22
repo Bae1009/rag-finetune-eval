@@ -1,0 +1,14 @@
+{
+  "base_model": "Qwen/Qwen3-8B",
+  "train_file": "data/train.jsonl",
+  "eval_file": "data/eval.jsonl",
+  "output_dir": "runs/qwen3-8b-lora",
+  "r": 16,
+  "alpha": 32,
+  "epochs": 3,
+  "batch_size": 2,
+  "grad_accum": 8,
+  "lr": 0.0001,
+  "max_len": 4096,
+  "leak_threshold": 0.8
+}
