@@ -1,5 +1,7 @@
 # rag-finetune-eval
 
+[![CI](https://github.com/Bae1009/rag-finetune-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/Bae1009/rag-finetune-eval/actions/workflows/ci.yml)
+
 사내 문서 RAG 챗봇이 **"문서에 있는 것만, 출처를 달아서 답하고, 근거가 없으면 거절"**하도록 LoRA로 학습시키고, 그 결과를 **LLM 심판 없이 규칙으로 채점**하는 파이프라인입니다.
 
 > LoRA fine-tuning for grounded RAG answers (cite `[doc:ID]` or refuse), with a deterministic grader (refusal, citation, key values, unsupported numbers) and a train/eval leakage gate that blocks training when eval questions leak into the training set.
