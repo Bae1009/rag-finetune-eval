@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      # 학습 의존성(torch 등)은 무거워서 CI에서는 채점·유출 검사만 검증
+      - run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Grade sample outputs
+        run: python -m rft.evaluate --data data/sample/eval.jsonl --outputs data/sample/base_outputs.jsonl
